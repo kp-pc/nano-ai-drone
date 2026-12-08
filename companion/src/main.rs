@@ -89,6 +89,14 @@ async fn run_udp_sil() -> Result<()> {
                 if let Ok(len) = encode_frame(&cmd, &mut tx_buf) {
                     let _ = sock.send(&tx_buf[..len]).await;
                 }
+                if seq % 50 == 0 {
+                    info!(
+                        alt_m = format_args!("{:.2}", -pos.z),
+                        vz_mps = format_args!("{:.2}", vel.z),
+                        vz_cmd = format_args!("{:.2}", vz_cmd),
+                        "EKF hover state (target 1.50m AGL)"
+                    );
+                }
                 seq = seq.wrapping_add(1);
             }
         }

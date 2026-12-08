@@ -1,0 +1,68 @@
+<svg width="1000" height="240" viewBox="0 0 1000 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1000" height="240" rx="14" fill="#0B0F19" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Left: Animated Quadrotor Top-Down Prop Spin -->
+  <g transform="translate(150, 120)">
+    <line x1="0" y1="-14" x2="-55" y2="-50" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="-14" x2="55" y2="-50" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="14" x2="-50" y2="50" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="14" x2="50" y2="50" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+    <rect x="-18" y="-32" width="36" height="64" rx="8" fill="#111827" stroke="#38BDF8" stroke-width="2"/>
+
+    <!-- Spinning Propellers -->
+    <g transform="translate(-55, -50)">
+      <circle r="28" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+      <line x1="-24" y1="0" x2="24" y2="0" stroke="#38BDF8" stroke-width="3" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.35s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    <g transform="translate(55, -50)">
+      <circle r="28" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+      <line x1="-24" y1="0" x2="24" y2="0" stroke="#38BDF8" stroke-width="3" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="0.35s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    <g transform="translate(-50, 50)">
+      <circle r="28" stroke="#818CF8" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+      <line x1="-24" y1="0" x2="24" y2="0" stroke="#818CF8" stroke-width="3" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="0.35s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    <g transform="translate(50, 50)">
+      <circle r="28" stroke="#818CF8" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+      <line x1="-24" y1="0" x2="24" y2="0" stroke="#818CF8" stroke-width="3" stroke-linecap="round">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.35s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    <text x="0" y="98" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#94A3B8">2 kHz DShot600 X-Mixer</text>
+  </g>
+
+  <!-- Center: Animated USB-C COBS Data Packets -->
+  <g transform="translate(310, 120)">
+    <rect x="0" y="-26" width="120" height="52" rx="8" fill="#111827" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="60" y="-4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#F8FAFC">STM32H743</text>
+    <text x="60" y="13" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#38BDF8">IMU + DShot</text>
+
+    <line x1="120" y1="0" x2="230" y2="0" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+    <circle cy="0" r="5" fill="#34D399">
+      <animate attributeName="cx" from="125" to="225" dur="0.9s" repeatCount="indefinite"/>
+    </circle>
+    <text x="175" y="-14" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#34D399">USB-C COBS</text>
+
+    <rect x="230" y="-26" width="120" height="52" rx="8" fill="#111827" stroke="#818CF8" stroke-width="1.5"/>
+    <text x="290" y="-4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#F8FAFC">Pi 5 (tokio)</text>
+    <text x="290" y="13" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#818CF8">6-State EKF</text>
+  </g>
+
+  <!-- Right: Animated EKF Hover Curve (0 -> 1.50m AGL) -->
+  <g transform="translate(710, 45)">
+    <rect x="0" y="0" width="250" height="140" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="20" y1="30" x2="230" y2="30" stroke="#34D399" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+    <text x="225" y="24" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#34D399">Target: 1.50m AGL</text>
+
+    <path d="M 20 120 Q 75 40, 140 32 T 230 30" stroke="#38BDF8" stroke-width="3" fill="none" stroke-dasharray="260" stroke-dashoffset="260">
+      <animate attributeName="stroke-dashoffset" from="260" to="0" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+    <text x="125" y="160" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#94A3B8">SIL Hover Convergence (0 → 1.50m)</text>
+  </g>
+</svg>

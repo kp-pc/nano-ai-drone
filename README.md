@@ -15,6 +15,20 @@
 
 ---
 
+## 🛸 Concept Render & Live Motion
+
+<div align="center">
+
+![nano-ai-drone 3D Concept Render](./docs/concept_render.jpg)
+
+*5" Deadcat 4.0mm 3K Carbon Fiber Unibody · Raspberry Pi 5 + NVMe · STM32H743 FC · All-USB-C Modular Bus*
+
+![Live Telemetry & Control Motion](./docs/telemetry_motion.svg)
+
+</div>
+
+---
+
 ## ⚡ Universal All-USB-C Architecture
 
 Every module—flight controller, dual-band L1/L5 GNSS+Mag, downward 1D ToF LiDAR, global shutter camera, and ELRS RX—connects to the **Raspberry Pi 5** over **USB Type-C** using a shared `#![no_std]` binary protocol (`COBS + CRC16 + postcard`). Modules announce themselves on plug-in via `CapabilityAnnounce` for zero-config hot-swap discovery.

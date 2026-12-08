@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "protocol",
+    "companion",
+    "sim",
+]
+# Note: `firmware` is excluded from the host workspace because it targets
+# `thumbv7em-none-eabihf` with `build-std` / `#![no_std]` and has its own `.cargo/config.toml`.
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["kp-pc"]
+repository = "https://github.com/kp-pc/nano-ai-drone"
+
+[workspace.dependencies]
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+postcard = { version = "1.0", default-features = false }
+cobs = { version = "0.2", default-features = false }
+crc = { version = "3.2" }
+tokio = { version = "1.40", features = ["full"] }
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+nalgebra = { version = "0.33", default-features = false }

@@ -1,42 +1,42 @@
 <div align="center">
 
-# `nano-ai-drone`
+![nano-ai-drone banner](./docs/banner.svg)
 
-**100% Custom-Coded, Open-Source 5" Autonomous AI Quadrotor in Rust**  
-*Zero off-the-shelf flight stacks — no ArduPilot, PX4, Betaflight, ROS2, or MAVLink.*
-
-[![Rust](https://img.shields.io/badge/Rust-no__std%20%2B%20tokio-orange?logo=rust)](https://www.rust-lang.org/)
-[![MCU](https://img.shields.io/badge/FC-STM32H743%20%40%20480MHz-blue)](https://www.st.com/)
-[![Companion](https://img.shields.io/badge/Companion-Raspberry%20Pi%205%20(8GB)-red?logo=raspberrypi)](https://www.raspberrypi.com/)
-[![Protocol](https://img.shields.io/badge/Bus-All--USB--C%20COBS%2BCRC16-brightgreen)](./PROTOCOL.md)
-[![License](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-lightgrey)](#)
+[![Rust](https://img.shields.io/badge/Rust-no__std%20%2B%20tokio-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![STM32H743](https://img.shields.io/badge/FC-STM32H743%20480MHz-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)](https://www.st.com/)
+[![Raspberry Pi 5](https://img.shields.io/badge/Companion-Pi%205%20(8GB)-A22846?style=for-the-badge&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/)
+[![Protocol](https://img.shields.io/badge/Bus-All--USB--C%20COBS%2BCRC16-059669?style=for-the-badge)](./PROTOCOL.md)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-334155?style=for-the-badge)](#)
 
 </div>
 
+> [!NOTE]
+> **Zero off-the-shelf flight stacks:** No ArduPilot, PX4, Betaflight, ROS2, or MAVLink. Every line of firmware, companion autonomy, wire protocol, and 6-DOF simulation is written from scratch in Rust.
+
 ---
 
-## System Architecture
+## ⚡ Universal All-USB-C Architecture
 
-Every sensor, radio, and the flight controller connects to the **Raspberry Pi 5** over a **Universal All-USB-C Modular Bus** using a shared `#![no_std]` binary protocol (`COBS + CRC16 + postcard`). Modules announce themselves on plug-in via `CapabilityAnnounce` for zero-config hot-swap discovery.
+Every module—flight controller, dual-band L1/L5 GNSS+Mag, downward 1D ToF LiDAR, global shutter camera, and ELRS RX—connects to the **Raspberry Pi 5** over **USB Type-C** using a shared `#![no_std]` binary protocol (`COBS + CRC16 + postcard`). Modules announce themselves on plug-in via `CapabilityAnnounce` for zero-config hot-swap discovery.
 
 ```mermaid
 flowchart LR
-    subgraph Airframe["5-inch Deadcat Carbon Frame (225mm, 12° Sweep, ~750g AUW)"]
+    subgraph Frame["5-inch Deadcat Carbon Frame (225mm, 12° Sweep, ~750g AUW)"]
         direction LR
-        BAT["4S Li-Ion Pack<br/>(Molicel P28A / P42A)"] --> BEC["5.1V / 5A USB-C PD<br/>Buck BEC + 4-Port Hub"]
-        BEC --> PI["Raspberry Pi 5 (8GB)<br/>tokio Autonomous Daemon<br/>6-State EKF + Vision"]
+        BAT["4S Li-Ion Pack<br/>Molicel P28A / P42A"] --> BEC["5.1V / 5A USB-C PD<br/>Buck BEC + 4-Port Hub"]
+        BEC --> PI["Raspberry Pi 5 (8GB)<br/>tokio Daemon + 6-State EKF"]
 
         FC["STM32H743 FC<br/>2 kHz Bare-Metal Rust<br/>ICM-42688-P + DShot600"] <-->|"USB-C CDC-ACM"| BEC
-        GNSS["Dual-Band L1/L5<br/>GNSS + Mag"] -->|"USB-C CDC-ACM"| BEC
-        TOF["Downward 1D<br/>ToF LiDAR"] -->|"USB-C CDC-ACM"| BEC
-        CAM["Global Shutter<br/>Camera"] -->|"USB-C / MIPI"| PI
-        ELRS["ELRS RX<br/>(CRSF)"] -->|"UART / USB-C"| FC
+        GNSS["L1/L5 GNSS + Mag"] -->|"USB-C CDC-ACM"| BEC
+        TOF["1D ToF LiDAR"] -->|"USB-C CDC-ACM"| BEC
+        CAM["Global Shutter Cam"] -->|"USB-C / MIPI"| PI
+        ELRS["ELRS RX (CRSF)"] -->|"UART / USB-C"| FC
     end
 ```
 
 ---
 
-## Control & Estimation Pipeline
+## 🔄 Control & Estimation Loop
 
 ```mermaid
 sequenceDiagram
@@ -59,7 +59,7 @@ sequenceDiagram
 
 ---
 
-## Hardware Specifications
+## 🛠️ Hardware Specifications
 
 | Subsystem | Choice | Key Specs |
 | :--- | :--- | :--- |
@@ -72,12 +72,38 @@ sequenceDiagram
 
 ---
 
-## Repository Layout
+## 🚀 Quick Start (Desktop SIL)
+
+Run the 750g 6-DOF physics simulator and the Raspberry Pi 5 companion daemon locally over UDP using the exact same `protocol/` crate:
+
+```bash
+# Terminal 1: Start the 6-DOF simulator (127.0.0.1:14551)
+cargo run -p sim
+
+# Terminal 2: Start the companion daemon in SIL mode (127.0.0.1:14550)
+cargo run -p companion -- --sim
+```
+
+> [!TIP]
+> The companion fuses `ImuSample` + `TofRange` in the 6-state `NavEkf` and commands a smooth closed-loop climb to **1.50m AGL**:
+> ```text
+> INFO companion: EKF hover state (target 1.50m AGL) alt_m=-0.00 vz_mps=0.00 vz_cmd=-1.80
+> INFO companion: EKF hover state (target 1.50m AGL) alt_m=0.72  vz_mps=-0.77 vz_cmd=-0.64
+> INFO companion: EKF hover state (target 1.50m AGL) alt_m=1.23  vz_mps=-0.33 vz_cmd=-0.19
+> INFO companion: EKF hover state (target 1.50m AGL) alt_m=1.40  vz_mps=-0.11 vz_cmd=-0.07
+> INFO companion: EKF hover state (target 1.50m AGL) alt_m=1.47  vz_mps=-0.03 vz_cmd=-0.03
+> ```
+
+---
+
+<details>
+<summary><b>📁 Repository Layout</b> (click to expand)</summary>
 
 ```text
 nano-ai-drone/
 ├── Cargo.toml                  # Workspace root (protocol, companion, sim)
 ├── PROTOCOL.md                 # COBS + CRC16 + postcard wire specification
+├── docs/banner.svg             # Project hero banner
 ├── protocol/                   # #![no_std] shared binary framing crate
 ├── firmware/                   # Bare-metal STM32H743 Rust FC (embassy-stm32)
 │   └── src/
@@ -94,26 +120,4 @@ nano-ai-drone/
     └── power-carrier/          # 5.1V/5A USB-C PD BEC + 4-port hub notes
 ```
 
----
-
-## Quick Start (Desktop SIL)
-
-Run the 6-DOF physics simulator and the Raspberry Pi 5 companion daemon locally over UDP using the exact same `protocol/` crate:
-
-```bash
-# Terminal 1: Start the 750g 5" quadrotor simulator (127.0.0.1:14551)
-cargo run -p sim
-
-# Terminal 2: Start the companion daemon in SIL mode (127.0.0.1:14550)
-cargo run -p companion -- --sim
-```
-
-You will see the companion fuse `ImuSample` + `TofRange` in the 6-state `NavEkf` and command a smooth climb to **1.50m AGL**:
-
-```text
-INFO companion: EKF hover state (target 1.50m AGL) alt_m=-0.00 vz_mps=0.00 vz_cmd=-1.80
-INFO companion: EKF hover state (target 1.50m AGL) alt_m=0.72  vz_mps=-0.77 vz_cmd=-0.64
-INFO companion: EKF hover state (target 1.50m AGL) alt_m=1.23  vz_mps=-0.33 vz_cmd=-0.19
-INFO companion: EKF hover state (target 1.50m AGL) alt_m=1.40  vz_mps=-0.11 vz_cmd=-0.07
-INFO companion: EKF hover state (target 1.50m AGL) alt_m=1.47  vz_mps=-0.03 vz_cmd=-0.03
-```
+</details>

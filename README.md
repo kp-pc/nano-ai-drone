@@ -29,6 +29,22 @@
 
 ---
 
+## 🧩 Internal Electronics Stack & Modular USB-C Plugins
+
+<div align="center">
+
+![Internal Electronics Stack](./docs/internal_stack.jpg)
+
+*Exploded Stack: 4.0mm 3K Carbon Plate → 5.1V/5A Buck BEC + 4-Port USB-C Hub → STM32H743 FC → Raspberry Pi 5 + NVMe*
+
+![Modular USB-C Plugins](./docs/modular_usbc_plugins.jpg)
+
+*Hot-Swappable USB-C Modules: Dual-Band L1/L5 GNSS+Mag · 1D ToF LiDAR · Global Shutter Camera · ELRS 2.4GHz RX*
+
+</div>
+
+---
+
 ## ⚡ Universal All-USB-C Architecture
 
 Every module—flight controller, dual-band L1/L5 GNSS+Mag, downward 1D ToF LiDAR, global shutter camera, and ELRS RX—connects to the **Raspberry Pi 5** over **USB Type-C** using a shared `#![no_std]` binary protocol (`COBS + CRC16 + postcard`). Modules announce themselves on plug-in via `CapabilityAnnounce` for zero-config hot-swap discovery.
